@@ -1,0 +1,645 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+    background-color: #f5f7fa;
+}
+
+body {
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f5f7fa;
+    overflow-y: auto;
+    overflow-x: hidden;
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+#root {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #f5f7fa;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    background-color: #f5f7fa;
+}
+
+/* Estilos para el carrusel */
+.carousel-container {
+    position: relative;
+    flex: 1;
+    height: 500px;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    cursor: pointer;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+.carousel-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 16 / 9;
+}
+
+.carousel-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    color: white;
+}
+
+.carousel-info h2 {
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: white;
+}
+
+.carousel-info .price {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.carousel-info .price.subasta {
+    color: #1976d2;
+}
+
+.carousel-info .price.subasta::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('/subasta.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.carousel-info .price.directa {
+    color: #22c55e;
+}
+
+.carousel-info .price.directa::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('/carrito-de-compras.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background-color 0.3s;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+}
+
+.carousel-button:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-button.prev {
+    left: 10px;
+}
+
+.carousel-button.next {
+    right: 10px;
+}
+
+.carousel-info .carousel-button {
+    position: static;
+    transform: none;
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    background: #C52F2F;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.carousel-info .carousel-button:hover {
+    background: #a02525;
+}
+
+/* Secciones de productos */
+.cajaproductos {
+    width: 100%;
+    padding: 3rem 0;
+    background: linear-gradient(180deg, transparent 0%, #f8fafc 5%, #f8fafc 95%, transparent 100%);
+    margin-bottom: 2rem;
+    border-radius: 0;
+}
+/*Caja titulo de productos*/
+.productos_titulo {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2.5rem;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #1a202c;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid #C52F2F;
+    margin-left: 2.5rem;
+    margin-right: 2.5rem;
+}
+
+/*Titulo ver todos*/
+.productos_titulo p:last-child {
+    color: #C52F2F;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.productos_titulo p:hover{
+    color: #a02626;
+    transform: translateX(5px);
+    cursor: pointer;
+}
+/*Caja de productos*/
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    padding: 0 40px;
+    margin-bottom: 2rem;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    justify-items: center;
+}
+
+/* Limitar máximo de columnas en pantallas grandes */
+@media (min-width: 1400px) {
+    .productos {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+@media (min-width: 1100px) and (max-width: 1399px) {
+    .productos {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+    .productos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/*Estilos caja para cada producto*/
+.producto_card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.producto_card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border-color: #C52F2F;
+}
+
+.producto_card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 0;
+    aspect-ratio: 4 / 3;
+}
+
+.producto_info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: #ffffff;
+}
+
+.producto_info h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a202c;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.3s ease;
+}
+
+.producto_card:hover .producto_info h3 {
+    color: #C52F2F;
+}
+
+.product-description {
+    font-size: 0.9rem;
+    color: #718096;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+}
+
+.product-id {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin: 0;
+}
+
+/*Estilos para el precio añadir un color e imagen*/
+p.price {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin: 0.4rem 0 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+p.price.directa {
+    color: #22c55e;
+}
+
+p.price.directa::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('/carrito-de-compras.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.price.subasta {
+    color: #1976d2;
+}
+
+.price.subasta::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('/subasta.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+
+/* Sección Coleccionismo */
+.coleccionismo {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    background: linear-gradient(135deg, #C52F2F 0%, #a02626 100%);
+    margin: 2rem auto;
+    max-width: 1400px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(197, 47, 47, 0.25);
+    border: 1px solid rgba(197, 47, 47, 0.2);
+}
+
+.coleccionismo h2 {
+    position: absolute;
+    top: 50%;
+    left: 3rem;
+    transform: translateY(-50%);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    margin: 0;
+    z-index: 1;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.coleccionismo:hover h2 {
+    transform: translateY(-50%) translateX(4px);
+}
+
+.coleccionismo img {
+    position: absolute;
+    right: 5%;
+    top: 16%;
+    height: 70%;
+    width: 60%;
+    object-fit: cover;
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+}
+
+
+/*Estilos para los mensajes de error*/
+.loading, .error, .no-products {
+    text-align: center;
+    padding: 20px;
+    font-size: 1.2rem;
+    color: #666;
+}
+
+.error {
+    color: #ff0000;
+}
+
+
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .carousel-container {
+        height: 400px;
+    }
+    
+    .productos {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.25rem;
+        padding: 0 2rem;
+        justify-items: center;
+    }
+    
+    .productos_titulo {
+        padding: 1rem 2rem;
+        font-size: 1.5rem;
+    }
+    
+    .coleccionismo {
+        min-height: 400px;
+    }
+    
+    .coleccionismo h2 {
+        font-size: 2rem;
+        left: 50px;
+    }
+    
+    .coleccionismo img {
+        width: 55%;
+        right: 3%;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-container {
+        height: 350px;
+        margin-bottom: 30px;
+    }
+    
+    .carousel-info {
+        padding: 15px;
+    }
+    
+    .carousel-info h2 {
+        font-size: 20px;
+    }
+    
+    .carousel-info .price {
+        font-size: 18px;
+    }
+    
+    .carousel-button {
+        padding: 10px;
+        font-size: 18px;
+    }
+    
+    .carousel-button.prev {
+        left: 5px;
+    }
+    
+    .carousel-button.next {
+        right: 5px;
+    }
+    
+    .productos {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        padding: 0 1rem;
+        gap: 1rem;
+        justify-items: center;
+    }
+    
+    .producto_card {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .producto_card img {
+        height: 180px;
+    }
+    
+    .producto_info h3 {
+        font-size: 0.95rem;
+    }
+    
+    .productos_titulo {
+        padding: 0.875rem 1.25rem;
+        font-size: 1.25rem;
+        margin-bottom: 1.5rem;
+        margin-left: 1rem;
+        margin-right: 1rem;
+        border-left-width: 3px;
+    }
+
+    .coleccionismo {
+        min-height: 300px;
+    }
+    
+    .coleccionismo h2 {
+        font-size: 1.5rem;
+        left: 20px;
+    }
+    
+    .coleccionismo img {
+        width: 50%;
+        right: 2%;
+        top: 20%;
+        height: 60%;
+    }
+    
+    .cajaproductos {
+        padding: 15px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-container {
+        height: 250px;
+        margin-bottom: 20px;
+    }
+    
+    .carousel-info {
+        padding: 10px;
+    }
+    
+    .carousel-info h2 {
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+    
+    .carousel-info .price {
+        font-size: 14px;
+        margin: 5px 0;
+    }
+    
+    .carousel-info .carousel-button {
+        padding: 8px 15px;
+        font-size: 12px;
+        margin-top: 8px;
+    }
+    
+    .carousel-button {
+        padding: 8px;
+        font-size: 16px;
+    }
+    
+    .productos {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        padding: 0 0.75rem;
+        gap: 0.875rem;
+        justify-items: center;
+    }
+    
+    .producto_card {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .producto_card img {
+        height: 160px;
+    }
+    
+    .producto_info {
+        padding: 0.875rem;
+    }
+    
+    .producto_info h3 {
+        font-size: 0.875rem;
+    }
+    
+    .producto_info p {
+        font-size: 0.8125rem;
+    }
+    
+    .productos_titulo {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        margin-bottom: 1.25rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
+        border-left-width: 3px;
+    }
+    
+    .productos_titulo p:last-child {
+        font-size: 0.875rem;
+    }
+
+    .coleccionismo {
+        min-height: 200px;
+    }
+    
+    .coleccionismo h2 {
+        font-size: 1.2rem;
+        left: 15px;
+        top: 50%;
+    }
+    
+    .coleccionismo img {
+        width: 45%;
+        right: 2%;
+        top: 25%;
+        height: 50%;
+    }
+    
+    .cajaproductos {
+        padding: 10px 0;
+    }
+}
+
+
+

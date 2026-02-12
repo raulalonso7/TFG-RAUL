@@ -1,0 +1,410 @@
+/*Contenedor principal*/
+.ofertas-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    background: transparent;
+    min-height: 100vh;
+    border-radius: 0;
+}
+
+.ofertas-container h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    margin-top: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a202c;
+    position: relative;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-bottom: 3px solid #C52F2F;
+}
+
+/* Estilos del menú de ordenación */
+.sort-menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.sort-button {
+    min-width: 140px;
+    background: #ffffff;
+    padding: 0.625rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #4a5568;
+}
+
+.sort-button:hover {
+    border-color: #C52F2F;
+    color: #C52F2F;
+}
+
+.sort-button.active {
+    background: #C52F2F;
+    color: white;
+    border-color: #C52F2F;
+}
+
+/* Grid de productos */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    max-width: 1400px;
+    margin: 0 auto;
+    justify-items: center;
+}
+
+@media (min-width: 1400px) {
+    .products-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+@media (min-width: 1100px) and (max-width: 1399px) {
+    .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+    .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Ocultar scrollbar pero mantener funcionalidad */
+.products-grid::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.product-card {
+    background: #ffffff;
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: #C52F2F;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #f5f7fa;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+}
+
+.product-info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    background: white;
+}
+
+.product-info h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a202c;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-card:hover .product-info h3 {
+    color: #C52F2F;
+}
+
+.product-description {
+    font-size: 0.95rem;
+    color: #718096;
+    margin: 0;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: #22c55e;
+}
+
+.price:not(.subasta)::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('/carrito-de-compras.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.price.subasta {
+    color: #1976d2;
+}
+
+.price.subasta::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('/subasta.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* Paginación */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 3rem;
+    padding: 2rem 0;
+}
+
+.pagination-button {
+    padding: 0.75rem 1.25rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    min-width: 44px;
+    color: #4a5568;
+}
+
+.pagination-button:hover:not(:disabled) {
+    border-color: #C52F2F;
+    color: #C52F2F;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(197, 47, 47, 0.15);
+}
+
+.pagination-button.active {
+    background: linear-gradient(135deg, #C52F2F, #a02626);
+    color: white;
+    border-color: #C52F2F;
+    box-shadow: 0 4px 16px rgba(197, 47, 47, 0.3);
+    transform: translateY(-2px);
+}
+
+.pagination-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.no-products {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #718096;
+    padding: 4rem;
+    background: white;
+    border-radius: 16px;
+    margin: 2rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 2px dashed #e2e8f0;
+}
+
+.loading {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.2rem;
+    color: #718096;
+}
+
+@media (max-width: 1024px) {
+    .ofertas-container {
+        padding: 2rem 1.5rem;
+    }
+    
+    .ofertas-container h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .ofertas-container {
+        padding: 1.5rem 1rem;
+    }
+    
+    .ofertas-container h1 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.25rem;
+        padding: 1rem;
+        justify-items: center;
+    }
+    
+    .product-card {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .product-image {
+        height: 200px;
+    }
+
+    .sort-menu {
+        gap: 0.75rem;
+        padding: 0.75rem;
+    }
+
+    .sort-button {
+        min-width: 140px;
+        font-size: 0.9rem;
+        padding: 0.65rem 1rem;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .pagination-button {
+        font-size: 0.85rem;
+        padding: 0.65rem 1rem;
+        min-width: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ofertas-container {
+        max-width: 100%;
+        padding: 1rem 0.75rem;
+    }
+    
+    .ofertas-container h1 {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        margin-top: 0.5rem;
+        padding: 1rem 1.25rem;
+        border-bottom-width: 2px;
+    }
+    
+    .ofertas-container h1::before,
+    .ofertas-container h1::after {
+        width: 80px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 0.75rem;
+        justify-items: center;
+    }
+    
+    .product-card {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .product-image {
+        height: 220px;
+    }
+    
+    .product-info {
+        padding: 1.25rem;
+    }
+    
+    .product-info h3 {
+        font-size: 1.1rem;
+    }
+    
+    .product-description {
+        font-size: 0.9rem;
+    }
+    
+    .price {
+        font-size: 1.3rem;
+    }
+
+    .sort-menu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+    }
+
+    .sort-button {
+        width: 100%;
+        max-width: 100%;
+        font-size: 0.9rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .pagination {
+        gap: 0.5rem;
+        padding: 1.5rem 0;
+    }
+    
+    .pagination-button {
+        font-size: 0.8rem;
+        padding: 0.6rem 0.9rem;
+        min-width: 36px;
+    }
+}

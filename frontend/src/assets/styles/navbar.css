@@ -1,0 +1,166 @@
+.navbar-container {
+    position: relative;
+    width: 100%;
+    background-color: white;
+    border-top: 4px solid black;
+    border-bottom: 1px solid black;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center; 
+    gap: 40px;
+    align-items: center; 
+    background-color: white; 
+    color: black;
+    padding: 10px; 
+    width: 100%;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+
+.navbar a {
+    text-decoration: none; 
+    color: black; 
+    margin: 0 15px; 
+    white-space: nowrap;
+    font-size: 16px;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.navbar a:hover {
+    text-decoration: underline; 
+    color: #C52F2F;
+}
+
+.navbar a.active {
+    color: #C52F2F;
+    font-weight: bold;
+}
+
+/* Botones de scroll - ocultos por defecto */
+.nav-scroll-button {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(197, 47, 47, 0.9);
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.nav-scroll-button:hover {
+    background: rgba(197, 47, 47, 1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.nav-scroll-left {
+    left: 10px;
+}
+
+.nav-scroll-right {
+    right: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .navbar {
+        gap: 30px;
+    }
+    
+    .navbar a {
+        margin: 0 12px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .navbar {
+        gap: 25px;
+        justify-content: flex-start;
+        padding: 10px 50px;
+    }
+    
+    .navbar a {
+        margin: 0 10px;
+        font-size: 14px;
+    }
+    
+    .nav-scroll-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        gap: 20px;
+        padding: 10px 50px;
+        justify-content: flex-start;
+    }
+    
+    .navbar a {
+        margin: 0 8px;
+        font-size: 13px;
+        min-width: 80px;
+        text-align: center;
+    }
+    
+    .nav-scroll-button {
+        width: 25px;
+        height: 25px;
+        font-size: 16px;
+    }
+    
+    .nav-scroll-left {
+        left: 5px;
+    }
+    
+    .nav-scroll-right {
+        right: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-container {
+        position: relative;
+    }
+    
+    .navbar {
+        gap: 12px;
+        padding: 8px 40px;
+    }
+    
+    .navbar a {
+        margin: 0 4px;
+        font-size: 11px;
+        min-width: 65px;
+        padding: 6px 4px;
+    }
+    
+    .nav-scroll-button {
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+    }
+    
+    .nav-scroll-left {
+        left: 3px;
+    }
+    
+    .nav-scroll-right {
+        right: 3px;
+    }
+}

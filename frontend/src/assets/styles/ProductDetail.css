@@ -1,0 +1,447 @@
+/* Contenedor principal */
+.contenedor-detalle-producto {
+    max-width: 1200px;
+    margin: 2em auto;
+    padding: 0 1em;
+}
+
+.detalle-producto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3em;
+    background: #ffffff;
+    padding: 2.5em;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    min-height: 500px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Sección de imagen */
+.imagen-producto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    max-height: 600px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.imagen-producto:hover {
+    transform: scale(1.02);
+}
+
+.imagen-producto img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    aspect-ratio: 1 / 1;
+    padding: 1em;
+}
+
+/* Caja información producto */
+.info-producto {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    padding: 0;
+}
+
+.info-producto h1 {
+    font-size: 2.2em;
+    color: #1a202c;
+    margin: 0;
+    text-align: left;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.info-producto h4 {
+    font-size: 1em;
+    color: #718096;
+    text-align: left;
+    font-weight: 500;
+    margin: -0.5em 0 0.5em 0;
+}
+
+/* Estilos para los precios */
+.precio-detalle-producto {
+    font-size: 2em;
+    font-weight: 800;
+    margin: 0.5em 0;
+    line-height: 1;
+}
+
+.precio-detalle-producto.directa {
+    color: #C52F2F;
+}
+
+.precio-detalle-producto.subasta {
+    color: #C52F2F;
+}
+
+/* Descripción producto */
+.descripcion {
+    font-size: 1.1em;
+    color: #4a5568;
+    text-align: left;
+    line-height: 1.6;
+    padding: 1.5em;
+    background: #ffffff;
+    border-radius: 12px;
+    border-left: 4px solid #C52F2F;
+    border: 1px solid #e2e8f0;
+}
+
+/* Meta información */
+.meta-producto {
+    margin-top: 0.5em;
+    padding: 1.2em;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.categoria {
+    font-size: 1em;
+    color: #4a5568;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.categoria::before {
+    content: "🏷️";
+    font-size: 1.2em;
+}
+
+/* Botones de acción */
+.botones-accion {
+    display: flex;
+    gap: 1em;
+    margin-top: 1em;
+    flex-wrap: wrap;
+}
+
+.boton-comprar {
+    padding: 0.75em 1.5em;
+    background: linear-gradient(135deg, #C52F2F 0%, #a02626 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    flex: 1;
+    min-width: 150px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(197, 47, 47, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.boton-comprar:hover {
+    background: linear-gradient(135deg, #a02626 0%, #8C1111 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(197, 47, 47, 0.4);
+}
+
+.boton-comprar:active {
+    transform: translateY(0);
+}
+
+.boton-subasta {
+    padding: 0.75em 1.5em;
+    background: linear-gradient(135deg, #C52F2F 0%, #a02626 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    flex: 1;
+    min-width: 150px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(197, 47, 47, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.boton-subasta:hover {
+    background: linear-gradient(135deg, #a02626 0%, #8C1111 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(197, 47, 47, 0.4);
+}
+
+.boton-subasta:active {
+    transform: translateY(0);
+}
+
+.boton-subasta.subasta-terminada {
+    background: #cbd5e0;
+    color: #718096;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.boton-subasta.subasta-terminada:hover {
+    background: #cbd5e0;
+    transform: none;
+    box-shadow: none;
+}
+
+.boton-volver {
+    padding: 0.75em 1.5em;
+    background: #ffffff;
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 120px;
+}
+
+.boton-volver:hover {
+    background: #f7fafc;
+    border-color: #C52F2F;
+    color: #C52F2F;
+    transform: translateY(-2px);
+}
+
+/* Tipo de producto */
+.tipo-producto {
+    margin-top: 0.5em;
+    padding: 0.8em 1.2em;
+    border-radius: 10px;
+    border: 2px solid;
+}
+
+.texto-tipo-producto {
+    font-size: 0.95em;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Directa - Verde */
+.tipo-producto.tipo-directa {
+    background: #e8f5e9;
+    border-color: #4caf50;
+}
+
+.tipo-producto.tipo-directa .texto-tipo-producto.directa {
+    color: #2d7a32;
+}
+
+/* Subasta - Azul */
+.tipo-producto.tipo-subasta {
+    background: #e3f2fd;
+    border-color: #2196f3;
+}
+
+.tipo-producto.tipo-subasta .texto-tipo-producto.subasta {
+    color: #1976d2;
+}
+
+/* Temporizador subasta */
+.temporizador-subasta {
+    margin: 0.5em 0;
+    padding: 0.8em 1.2em;
+    border-radius: 10px;
+    border: 2px solid;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* Temporizador activo (verde) */
+.temporizador-subasta:not(.subasta-finalizada) {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-color: #4caf50;
+}
+
+.temporizador-subasta:not(.subasta-finalizada) .texto-tipo-producto {
+    color: #2d7a32;
+}
+
+/* Temporizador finalizado (rojo) */
+.temporizador-subasta.subasta-finalizada {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    border-color: #C52F2F;
+}
+
+.temporizador-subasta.subasta-finalizada .texto-tipo-producto {
+    color: #C52F2F;
+}
+
+.temporizador-subasta .texto-tipo-producto {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.temporizador-subasta .texto-tipo-producto::before {
+    content: "⏱️";
+    font-size: 1.1em;
+}
+
+/* Estado de carga */
+.cargando-detalle-producto {
+    text-align: center;
+    padding: 3em;
+    font-size: 1.2em;
+    color: #4a5568;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .contenedor-detalle-producto {
+        margin: 1.5em auto;
+        padding: 0 1em;
+    }
+    
+    .detalle-producto {
+        gap: 2em;
+        padding: 2em;
+    }
+    
+    .info-producto h1 {
+        font-size: 2em;
+    }
+    
+    .precio-detalle-producto {
+        font-size: 1.8em;
+    }
+}
+
+@media (max-width: 768px) {
+    .contenedor-detalle-producto {
+        margin: 1em auto;
+        padding: 0 0.8em;
+    }
+    
+    .detalle-producto {
+        grid-template-columns: 1fr;
+        gap: 2em;
+        padding: 1.5em;
+        min-height: auto;
+    }
+
+    .imagen-producto {
+        min-height: 300px;
+        max-height: 400px;
+    }
+    
+    .imagen-producto img {
+        object-fit: contain;
+    }
+
+    .info-producto h1 {
+        font-size: 1.8em;
+    }
+    
+    .info-producto h4 {
+        font-size: 0.95em;
+    }
+    
+    .precio-detalle-producto {
+        font-size: 1.5em;
+    }
+    
+    .descripcion {
+        font-size: 1em;
+        padding: 1.2em;
+    }
+
+    .botones-accion {
+        flex-direction: column;
+        gap: 0.8em;
+    }
+    
+    .boton-comprar,
+    .boton-subasta,
+    .boton-volver {
+        width: 100%;
+        min-width: unset;
+    }
+}
+
+@media (max-width: 480px) {
+    .contenedor-detalle-producto {
+        margin: 0.5em auto;
+        padding: 0 0.5em;
+    }
+    
+    .detalle-producto {
+        padding: 1em;
+        gap: 1.5em;
+        border-radius: 12px;
+    }
+
+    .imagen-producto {
+        min-height: 250px;
+        max-height: 350px;
+        border-radius: 10px;
+    }
+
+    .info-producto {
+        gap: 1em;
+    }
+    
+    .info-producto h1 {
+        font-size: 1.5em;
+    }
+    
+    .info-producto h4 {
+        font-size: 0.9em;
+    }
+    
+    .precio-detalle-producto {
+        font-size: 1.4em;
+    }
+    
+    .descripcion {
+        font-size: 0.95em;
+        padding: 1em;
+    }
+    
+    .categoria {
+        font-size: 0.9em;
+    }
+    
+    .temporizador-subasta {
+        padding: 0.8em 1em;
+    }
+    
+    .temporizador-subasta .texto-tipo-producto {
+        font-size: 1em;
+    }
+    
+    .boton-comprar,
+    .boton-subasta,
+    .boton-volver {
+        font-size: 1em;
+        padding: 0.9em 1.5em;
+    }
+    
+    .tipo-producto {
+        padding: 0.7em 1em;
+    }
+    
+    .texto-tipo-producto {
+        font-size: 0.85em;
+    }
+}

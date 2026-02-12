@@ -1,0 +1,112 @@
+.subir-producto-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: transparent;
+}
+
+.subir-producto-container h1 {
+    text-align: center;
+    color: #1a202c;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.producto-form {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #1a202c;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #C52F2F;
+    box-shadow: 0 0 0 3px rgba(197, 47, 47, 0.1);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #C52F2F;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+}
+
+.submit-button:hover {
+    background-color: #a02626;
+}
+
+.submit-button:disabled {
+    background-color: #cbd5e0;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .subir-producto-container {
+        padding: 1rem;
+    }
+
+    .producto-form {
+        padding: 1.5rem;
+    }
+
+    .subir-producto-container h1 {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .subir-producto-container {
+        padding: 1rem;
+    }
+
+    .producto-form {
+        padding: 1.25rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+}

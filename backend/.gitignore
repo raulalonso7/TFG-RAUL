@@ -1,0 +1,21 @@
+#Carpeta documentacion
+Documentación/
+
+# Node.js dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+
+# Environment variables
+.env
+
+# Database dumps (contienen estructura y posiblemente datos sensibles)
+*.sql
+
+#Carpeta codigo fuente compilado
+dist/
+
+#Ignorar la base de datos
+

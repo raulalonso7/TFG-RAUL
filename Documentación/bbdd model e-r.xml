@@ -1,0 +1,136 @@
+<mxfile host="app.diagrams.net" modified="2024-04-22T17:00:00.000Z" agent="Mozilla/5.0" version="21.7.4" type="device">
+  <diagram id="Flowchart" name="E-Commerce and Auction Platform Flow">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Nodos principales -->
+        <mxCell id="inicio" value="Inicio" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="80" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="registro_check" value="Usuario Registrado?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="340" y="160" width="120" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="registro" value="Registro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="280" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="login" value="Login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="400" y="280" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pagina_principal" value="Página Principal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="340" y="400" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="accion" value="Acción" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="340" y="520" width="120" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Flujo de exploración -->
+        <mxCell id="ver_catalogo" value="Ver Catálogo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="640" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ver_detalles" value="Ver Detalles?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="200" y="760" width="120" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pagina_producto" value="Página Producto" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="880" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Flujo de publicación -->
+        <mxCell id="formulario_publicacion" value="Formulario Publicación" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="640" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tipo_venta" value="Tipo de Venta" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="480" y="760" width="120" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="configurar_precio" value="Configurar Precio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360" y="880" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="configurar_subasta" value="Configurar Subasta" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="600" y="880" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="publicar" value="Publicar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1000" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Flujo de compra/puja -->
+        <mxCell id="accion_producto" value="Acción Producto" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="200" y="1000" width="120" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="proceso_compra" value="Proceso Compra" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1120" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="proceso_puja" value="Proceso Puja" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="1120" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Flujo de pago -->
+        <mxCell id="seleccionar_pago" value="Seleccionar Método Pago" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1240" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="confirmar_compra" value="Confirmar Compra" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1360" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="realizar_pago" value="Realizar Pago" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1480" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="confirmacion" value="Confirmación" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1600" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Flujo de puja -->
+        <mxCell id="ingresar_monto" value="Ingresar Monto" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="1240" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="confirmar_puja" value="Confirmar Puja" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="1360" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="esperar_resultado" value="Esperar Resultado" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="1480" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="subasta_activa" value="Subasta Activa?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="320" y="1600" width="120" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="notificacion_resultado" value="Notificación Resultado" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="1720" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="finalizar" value="Finalizar" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="1840" width="80" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Conexiones -->
+        <mxCell id="edge1" value="No" style="endArrow=classic;html=1;exitX=0.25;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="registro_check" target="registro">
+          <mxGeometry width="50" height="50" relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge2" value="Sí" style="endArrow=classic;html=1;exitX=0.75;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="registro_check" target="login">
+          <mxGeometry width="50" height="50" relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ... (más conexiones) ... -->
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
